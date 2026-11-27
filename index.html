@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111214">
+  <title>ساعاتي صالح | تواصل معنا</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#303238 0,#17181b 42%,#0d0e10 100%);color:#f7f7f7;font-family:Tahoma,Arial,sans-serif;display:flex;justify-content:center;padding:28px 16px}
+    main{width:100%;max-width:440px;margin:auto}
+    .card{background:rgba(25,26,29,.96);border:1px solid #55585e;border-radius:25px;padding:28px 22px;box-shadow:0 20px 65px #0008;text-align:center}
+    .mark{width:76px;height:76px;margin:0 auto 14px;border:1px solid #c6c8cc;border-radius:50%;display:grid;place-items:center;color:#dedfe2;font-size:30px;background:linear-gradient(145deg,#44474d,#17181b)}
+    h1{font-size:27px;margin:8px 0 7px;letter-spacing:.2px}
+    .sub{color:#b9bbc0;font-size:14px;margin:0 0 25px}
+    .group-title{text-align:right;color:#c8c9cd;font-size:12px;margin:20px 4px 9px}
+    a.action,button.action{width:100%;min-height:54px;border-radius:14px;border:1px solid #4d5056;background:#25272b;color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:space-between;padding:0 16px;margin:9px 0;font-size:15px;font-family:inherit;cursor:pointer}
+    .left{display:flex;align-items:center;gap:11px}
+    .ico{width:30px;height:30px;border-radius:9px;background:#383b41;display:grid;place-items:center;font-size:17px}
+    .hint{font-size:11px;color:#b9bbc0}
+    .copy{color:#d8d9dc;font-size:12px;border:1px solid #65686e;border-radius:8px;padding:6px 9px}
+    .foot{font-size:11px;color:#888b91;margin:20px 0 0}
+    a.action:focus-visible,button.action:focus-visible{outline:2px solid #e3e4e6;outline-offset:3px}
+  </style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <div class="mark" aria-hidden="true">⌚</div>
+    <h1>ساعاتي صالح</h1>
+    <p class="sub">يسعدنا تواصلك معنا</p>
+
+    <div class="group-title">تابعنا وتواصل معنا</div>
+    <a class="action" href="https://www.facebook.com/share/1AEV3XW1Tt/" target="_blank" rel="noopener">
+      <span class="left"><span class="ico">f</span><span>صفحتنا على Facebook</span></span><span>←</span>
+    </a>
+    <a class="action" href="https://wa.me/201008151313" target="_blank" rel="noopener">
+      <span class="left"><span class="ico">☏</span><span>تواصل عبر WhatsApp</span></span><span>←</span>
+    </a>
+    <a class="action" href="https://www.instagram.com/salehwatchesdomyat?cnvx=MW5meXloems2N3N5OA==" target="_blank" rel="noopener">
+      <span class="left"><span class="ico">◎</span><span>تابعنا على Instagram</span></span><span>←</span>
+    </a>
+
+    <div class="group-title">الدفع والتحويل</div>
+    <button class="action" onclick="copyNumber('01008151313',this)">
+      <span class="left"><span class="ico">₣</span><span>Vodafone Cash <span class="hint">01008151313</span></span></span><span class="copy">نسخ الرقم</span>
+    </button>
+    <button class="action" onclick="copyNumber('01006962689',this)">
+      <span class="left"><span class="ico">↗</span><span>InstaPay <span class="hint">01006962689</span></span></span><span class="copy">نسخ الرقم</span>
+    </button>
+    <p class="foot">ساعاتي صالح · شكرًا لثقتكم</p>
+  </section>
+</main>
+<script>
+async function copyNumber(number, button){
+  const label=button.querySelector('.copy');
+  try{
+    await navigator.clipboard.writeText(number);
+    label.textContent='تم النسخ ✓';
+  }catch(e){
+    const field=document.createElement('textarea');
+    field.value=number;document.body.appendChild(field);field.select();
+    document.execCommand('copy');field.remove();label.textContent='تم النسخ ✓';
+  }
+  setTimeout(()=>label.textContent='نسخ الرقم',1800);
+}
+</script>
+</body>
+</html>
